@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>DemuxHUB Bridge · 下载 macOS、Windows 和 Linux 客户端</title>
+  <meta name="description" content="下载 DemuxHUB Bridge 桌面客户端，通过 QUIC 或 WSS 将本地模型接入 DemuxHUB。支持 Apple Silicon、Intel Mac、Windows 和 Linux。">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.19c-3.24.7-3.92-1.38-3.92-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.49.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.59.23 2.78.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.31 5.72.42.37.8 1.08.8 2.17v3.21c0 .32.21.68.8.57A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  </svg>
+  <header class="wrap bar">
+    <a href="#top" class="brand"><img src="logo.svg" alt="" width="34" height="34">DemuxHUB <span>Bridge</span></a>
+    <nav><a href="#downloads" data-en="Downloads">下载</a><a href="#start" data-en="Get started">快速开始</a><a href="#faq" data-en="FAQ">常见问题</a></nav>
+    <div class="tools">
+      <button type="button" id="lang"><svg aria-hidden="true"><use href="#globe"/></svg><span>EN</span></button>
+      <a href="https://github.com/yaooort/demuxhub-bridge" class="repo" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <a class="version" href="https://github.com/yaooort/demuxhub-bridge/releases/tag/v0.2.0"><i></i>v0.2.0 <span data-en="Release notes">版本说明</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h1><span data-en="Your local models,">让本地模型</span><br><span data-en="on ">接入 </span><em>DemuxHUB</em></h1>
+        <p data-en="Connect Ollama, LM Studio or oMLX to your own API endpoint. Inference runs on your computer, without a public IP.">把 Ollama、LM Studio 或 oMLX 接到专属 API 地址。模型在你的电脑上运行，无需公网 IP。</p>
+        <div class="actions">
+          <a class="primary" id="download" href="#downloads"><svg aria-hidden="true"><use href="#down"/></svg><span>选择桌面版本</span></a>
+          <a class="guide" href="#start"><span data-en="Get started">快速开始</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="drawing"><img src="bridge.svg" fetchpriority="high" width="640" height="412" alt="本地模型通过隧道连接 DemuxHUB" data-en-alt="Local model connected to DemuxHUB by a tunnel"></div>
+    </section>
+    <section id="downloads">
+      <div class="heading"><h2 data-en="Choose your platform">选择你的系统</h2>
+        <a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/SHA256SUMS.txt" class="checksum"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.4 2.4 4.9-5"/></svg><span data-en="SHA-256 checksums">SHA-256 校验文件</span></a>
+      </div>
+      <div class="packages">
+        <article id="mac">
+          <div class="platform"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M21.4 1.1c.2 2-.62 4-1.84 5.35-1.37 1.54-3.19 2.26-5.02 2.11-.2-1.85.76-3.89 1.95-5.15 1.32-1.4 3.49-2.32 4.91-2.31ZM27.3 10.7c-3.83 2.06-4.54 7.98.59 10.68-.77 2.13-1.78 4.15-3.33 6.24-1.57 2.1-2.87 3.25-4.78 3.25-1.88 0-2.84-1.18-5.02-1.18-2.11 0-3.32 1.2-4.96 1.2-1.84 0-3.02-1.28-4.62-3.49C1.82 22.7.14 15.78 3.14 11.42 4.65 9.3 6.78 8.2 9.4 8.2c2 0 3.96 1.35 5.35 1.35s3.96-1.64 6.38-1.44c2.41 0 4.68.98 6.17 2.59Z" transform="translate(1 .1)"/></svg><h3>macOS</h3></div>
+          <p>macOS 12+ · Apple Silicon &amp; Intel</p>
+          <div class="links"><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-macOS-universal.dmg"><span data-en="Download DMG">下载 DMG</span><svg aria-hidden="true"><use href="#down"/></svg></a></div>
+        </article>
+        <article id="windows">
+          <div class="platform"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="#0674d8" d="M2 2H15V15H2zM17 2H30V15H17zM2 17H15V30H2zM17 17H30V30H17z"/></svg><h3>Windows</h3></div>
+          <p>Windows 10 / 11 · x64</p>
+          <div class="links"><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-x64-setup.exe"><span data-en="Download EXE">下载 EXE</span><svg aria-hidden="true"><use href="#down"/></svg></a></div>
+        </article>
+        <article id="linux">
+          <div class="platform"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="#172132" d="M16 1q7 0 7.3 9c.2 6 7 9.1 4 15.4Q25.5 30 16 30T4.7 25.4c-3-6.3 3.8-9.4 4-15.4Q9 1 16 1"/><ellipse cx="16" cy="21" rx="7.8" ry="8" fill="white"/><g fill="white"><ellipse cx="13.6" cy="10.6" rx="2.25" ry="3.1"/><ellipse cx="18.4" cy="10.6" rx="2.25" ry="3.1"/></g><g fill="#172132"><circle cx="14" cy="11" r="1.18"/><circle cx="18" cy="11" r="1.18"/></g><path fill="#f4ac16" d="M11.7 13.3q4-4 8.6 0l-4.3 3zM5 24q4-3 8 4 1 3-4 2L2 29zm22 0q-4-3-8 4-1 3 4 2l7-1z"/></svg><h3>Linux</h3></div>
+          <p data-en="x86_64 · Desktop environment">x86_64 · 桌面环境</p>
+          <div class="links"><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-amd64.deb"><span data-en="Download DEB">下载 DEB</span><svg aria-hidden="true"><use href="#down"/></svg></a><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-x86_64.AppImage">AppImage<svg aria-hidden="true"><use href="#down"/></svg></a></div>
+        </article>
+      </div>
+    </section>
+    <section id="start" class="lower">
+      <h2 data-en="Get started">快速开始</h2>
+      <ol>
+        <li><h3 data-en="Start your local model">启动本机模型</h3><p data-en="Run an OpenAI-compatible model server such as Ollama. In Bridge, scan for it or enter its address and port.">启动 Ollama 等兼容 OpenAI API 的模型服务。在 Bridge 中扫描本机，或手动填写地址和端口。</p></li>
+        <li><h3 data-en="Link your account">关联账号</h3><p><span data-en="Generate a user Access Token in Security &amp; Access and paste it into Bridge. Check visibility in the ">在「安全与访问」生成用户 Access Token，填入客户端。上线前请在</span><a href="https://api.demuxhub.com/local-llm" data-en="console">控制台</a><span data-en=" before going online. New nodes allow other authorized users by default.">确认访问范围，新节点默认允许其他获授权用户调用。</span></p></li>
+        <li><h3 data-en="Call your API">调用专属 API</h3><p data-en="Choose QUIC or WSS and go online. Copy your API base URL into your client and use a DemuxHUB API key to send requests.">选好 QUIC 或 WSS 后点击「上线」。将专属 API 地址复制到调用端，使用 DemuxHUB API Key 发起请求。</p></li>
+      </ol>
+    </section>
+    <section id="faq" class="lower faq">
+      <h2 data-en="FAQ">常见问题</h2>
+      <div>
+        <details><summary data-en="How do I install Bridge?">如何安装客户端？</summary><p data-en="On macOS, open the DMG and drag the app to Applications. The app is Developer ID signed and notarized by Apple. On Windows, run the EXE installer. It has no publisher signature. For Linux, install the DEB on Debian or Ubuntu, or make the AppImage executable. Both require a graphical desktop.">macOS 打开 DMG 后将应用拖入「应用程序」。应用已使用 Developer ID 签名并通过 Apple 公证。Windows 运行 EXE 安装向导，当前版本未做 Windows 代码签名。Linux 桌面用户可在 Debian 或 Ubuntu 上安装 DEB，也可给 AppImage 添加执行权限后运行。</p></details>
+        <details><summary data-en="Where do my requests go?">请求和模型在哪里处理？</summary><p data-en="DemuxHUB authenticates and forwards requests and responses. Inference runs on your computer. Keep your model service and Bridge running. Tokens are stored in your local configuration file.">请求和响应会经过 DemuxHUB，模型推理在你的电脑上完成。请保持客户端和模型服务运行。凭据保存在本机配置文件中，请勿分享配置文件。</p></details>
+        <details><summary data-en="What if QUIC cannot connect?">QUIC 连不上怎么办？</summary><p data-en="Try WSS if your network restricts UDP. Run Diagnostics and check the model port and your account token. The desktop interface is in Simplified Chinese.">如果网络限制 UDP，请切换到 WSS，重新点击「上线」。还可以用「诊断」检查本机模型端口和账号凭据。</p></details>
+        <details><summary data-en="How can I verify my download?">如何校验安装包？</summary><p data-en="Compare the hash in the SHA-256 file with shasum -a 256 on macOS, Get-FileHash on Windows or sha256sum on Linux.">下载上方的 SHA-256 校验文件。macOS 使用 shasum -a 256，Windows 使用 Get-FileHash，Linux 使用 sha256sum 计算安装包摘要，与文件中对应的值核对。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><div>DemuxHUB Bridge <span>·</span> <a href="https://github.com/yaooort/demuxhub-bridge/blob/main/LICENSE">AGPL v3</a></div><a href="https://github.com/QuantumNous/new-api">Frontend design and development by New API contributors.</a><a href="https://github.com/yaooort/demuxhub-bridge/issues" data-en="Report an issue ↗">反馈问题 ↗</a></footer>
+</body>
+</html>
