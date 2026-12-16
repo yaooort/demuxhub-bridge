@@ -14,7 +14,17 @@ DemuxHUB Bridge is a tray app that discovers local model servers, reports the av
 | --- | --- | --- |
 | macOS 12+ · Intel or Apple Silicon | [Universal DMG](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-macOS-universal.dmg) | Drag the app to Applications. The app inside the image is Developer ID signed and notarized by Apple. |
 | Windows 10 / 11 · x64 | [EXE installer](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-x64-setup.exe) | Run the installer. Windows may report an unknown publisher because the package is unsigned. |
+| Windows 11 · ARM64 | [ARM64 EXE](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-arm64-setup.exe) | The unsigned x86 NSIS installer installs a native ARM64 client and ARM64 frpc. |
 | Linux desktop · x86_64 | [DEB](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-amd64.deb) · [AppImage](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-x86_64.AppImage) | Install the DEB on Debian or Ubuntu, or give the AppImage execute permission and run it. |
+| Linux desktop · ARM64 | [ARM64 DEB](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-arm64.deb) · [ARM64 AppImage](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-aarch64.AppImage) | Choose the DEB on an [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark-porting-guide/latest/dgx-spark-porting-guide.pdf#page=8) with an Ubuntu desktop. |
+
+**Choosing an architecture.** On Windows, look for System type in Settings → System → About. On Linux, run `uname -m`. Choose ARM64 for `aarch64` or `arm64`, and x64 for `x86_64` or `amd64`. Check the CPU type even if you have an NVIDIA GPU.
+
+On Ubuntu or Debian, install the DEB for your system from your downloads folder.
+
+```bash
+sudo apt install "./DemuxHUB-Bridge-0.2.0-Linux-$(dpkg --print-architecture).deb"
+```
 
 Compare the SHA-256 digest of your download with [SHA256SUMS.txt](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/SHA256SUMS.txt). Linux builds use Ubuntu 22.04. The DEB requires WebKitGTK 4.1, GTK 3 and Ayatana AppIndicator. All packages include frpc. Install your own inference engine and models separately.
 
@@ -50,7 +60,7 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri dev
 ```
 
-The preparation script checks the pinned SHA-256 of the appropriate [frp 0.61.1 archive](https://github.com/fatedier/frp/releases/tag/v0.61.1) and extracts just the client. For a native build use `npm run tauri -- build --bundles nsis -- --locked` on Windows or `npm run tauri -- build --bundles deb,appimage -- --locked` on Linux.
+The preparation script checks the pinned SHA-256 of the appropriate [frp 0.61.1 archive](https://github.com/fatedier/frp/releases/tag/v0.61.1) and extracts just the client. The script selects a client matching the Rust host by default. On ARM64, verify that `rustc -vV` reports a host starting with `aarch64-`. For native x64 or ARM64 builds, use `npm run tauri -- build --bundles nsis -- --locked` on Windows or `npm run tauri -- build --bundles deb,appimage -- --locked` on Linux.
 
 ```bash
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
@@ -58,7 +68,7 @@ python3 scripts/prepare-frpc.py universal-apple-darwin
 npm run tauri -- build --target universal-apple-darwin --bundles app --no-sign -- --locked
 ```
 
-Mac maintainers can set `APPLE_TEAM_ID` and `APPLE_SIGNING_IDENTITY` locally, then run `python3 scripts/sign-macos.py submit` to sign and submit the app to Apple. After approval, run `python3 scripts/sign-macos.py export` to create and validate the disk image. The [Windows and Linux workflow](.github/workflows/desktop.yml) tests the native code and packages. Run the installed executable with `--check-install` to verify the bundled frpc offline.
+Mac maintainers can set `APPLE_TEAM_ID` and `APPLE_SIGNING_IDENTITY` locally, then run `python3 scripts/sign-macos.py submit` to sign and submit the app to Apple. After approval, run `python3 scripts/sign-macos.py export` to create and validate the disk image. The [Windows and Linux workflow](.github/workflows/desktop.yml) runs the Rust tests and checks the installed client and frpc architecture on x64 and ARM64. Run the installed executable with `--check-install` to verify the bundled frpc offline.
 
 ## Attribution
 

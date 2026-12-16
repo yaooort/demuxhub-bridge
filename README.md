@@ -14,20 +14,31 @@ DemuxHUB Bridge 是一个托盘客户端。它发现本机运行的模型服务�
 | --- | --- | --- |
 | macOS 12+ · Apple Silicon / Intel | [通用 DMG](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-macOS-universal.dmg) | 把应用拖到「应用程序」。镜像内的应用已通过 Developer ID 签名和 Apple 公证。 |
 | Windows 10 / 11 · x64 | [EXE 安装程序](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-x64-setup.exe) | 运行安装向导。当前版本无 Windows 代码签名，系统可能提示未知发布者。 |
+| Windows 11 · ARM64 | [ARM64 EXE](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-arm64-setup.exe) | 安装向导为未签名的 x86 NSIS 程序。安装后的客户端和 frpc 均为原生 ARM64。 |
 | Linux 桌面 · x86_64 | [DEB](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-amd64.deb) · [AppImage](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-x86_64.AppImage) | Debian / Ubuntu 可用 DEB。使用 AppImage 时先赋予执行权限。 |
+| Linux 桌面 · ARM64 | [ARM64 DEB](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-arm64.deb) · [ARM64 AppImage](https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-aarch64.AppImage) | 使用 Ubuntu 桌面的 [NVIDIA DGX Spark](https://docs.nvidia.com/dgx/dgx-spark-porting-guide/latest/dgx-spark-porting-guide.pdf#page=8) 建议选 DEB。 |
+
+**选择架构时，请查看 CPU 类型。** Windows 在「设置 → 系统 → 系统信息」中查看「系统类型」。Linux 运行 `uname -m`，`aarch64` 或 `arm64` 对应 ARM64，`x86_64` 或 `amd64` 对应 x64。显卡型号不能用来判断 CPU 架构。
 
 各安装包均内置对应平台的 frpc。客户端不包含模型文件或推理引擎。
 
 <details>
 <summary>Linux 安装命令与文件校验</summary>
 
-在下载目录中运行适合自己系统的一组命令。Linux 版本在 Ubuntu 22.04 上构建，DEB 依赖 WebKitGTK 4.1、GTK 3 和 Ayatana AppIndicator。
+Linux 版需要图形桌面，在 Ubuntu 22.04 上构建。DEB 依赖 WebKitGTK 4.1、GTK 3 和 Ayatana AppIndicator。可在下载目录中按系统架构安装对应的 DEB。
 
 ```bash
-sudo apt install ./DemuxHUB-Bridge-0.2.0-Linux-amd64.deb
+sudo apt install "./DemuxHUB-Bridge-0.2.0-Linux-$(dpkg --print-architecture).deb"
 ```
 
+选择 AppImage 时，按架构选用以下一组命令。
+
 ```bash
+# ARM64
+chmod +x DemuxHUB-Bridge-0.2.0-Linux-aarch64.AppImage
+./DemuxHUB-Bridge-0.2.0-Linux-aarch64.AppImage
+
+# x64
 chmod +x DemuxHUB-Bridge-0.2.0-Linux-x86_64.AppImage
 ./DemuxHUB-Bridge-0.2.0-Linux-x86_64.AppImage
 ```
@@ -67,12 +78,12 @@ cargo test --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri dev
 ```
 
-准备脚本按平台下载 [frp 0.61.1](https://github.com/fatedier/frp/releases/tag/v0.61.1)，校验预置 SHA-256 后只提取客户端。结束开发进程后，根据当前系统选用以下构建命令。
+准备脚本默认根据 Rust 的宿主架构下载 [frp 0.61.1](https://github.com/fatedier/frp/releases/tag/v0.61.1)，校验预置 SHA-256 后只提取客户端。在相应架构的原生环境构建，先用 `rustc -vV` 确认 ARM64 主机的 `host` 以 `aarch64-` 开头。结束开发进程后，根据当前系统选用以下构建命令。
 
 | 平台 | 构建命令 |
 | --- | --- |
-| Windows x64 | `npm run tauri -- build --bundles nsis -- --locked` |
-| Linux x86_64 | `npm run tauri -- build --bundles deb,appimage -- --locked` |
+| Windows x64 / ARM64 | `npm run tauri -- build --bundles nsis -- --locked` |
+| Linux x86_64 / ARM64 | `npm run tauri -- build --bundles deb,appimage -- --locked` |
 | macOS 通用版 | 见下方步骤 |
 
 ```bash
@@ -83,7 +94,7 @@ npm run tauri -- build --target universal-apple-darwin --bundles app --no-sign -
 
 维护者可以在本机配置 `APPLE_TEAM_ID` 和 `APPLE_SIGNING_IDENTITY`，通过 `python3 scripts/sign-macos.py submit` 签名并提交 Apple 公证。公证通过后运行 `python3 scripts/sign-macos.py export` 生成并验证 DMG。签名材料不随源码分发。
 
-[Windows 和 Linux 自动构建](.github/workflows/desktop.yml)会执行 Rust 测试和安装包检查。已安装的应用可用 `--check-install` 验证内置 frpc，无需连接真实账号。下载站为 [docs](docs) 目录下的静态页面。
+[Windows 和 Linux 自动构建](.github/workflows/desktop.yml)在 x64 和 ARM64 环境中执行 Rust 测试，并检查安装后的客户端和 frpc 的二进制架构。已安装的应用可用 `--check-install` 验证内置 frpc，无需连接真实账号。下载站为 [docs](docs) 目录下的静态页面。
 
 ## 来源与许可
 

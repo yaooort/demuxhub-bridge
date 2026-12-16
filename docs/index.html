@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f9f5">
   <title>DemuxHUB Bridge · 下载 macOS、Windows 和 Linux 客户端</title>
-  <meta name="description" content="下载 DemuxHUB Bridge 桌面客户端，通过 QUIC 或 WSS 将本地模型接入 DemuxHUB。支持 Apple Silicon、Intel Mac、Windows 和 Linux。">
+  <meta name="description" content="下载 DemuxHUB Bridge 桌面客户端，通过 QUIC 或 WSS 将本地模型接入 DemuxHUB。支持 Apple Silicon、Intel Mac 以及 Windows 和 Linux 的 x64、ARM64 桌面。">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?arm64">
+  <script src="site.js?arm64" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,17 +46,40 @@
         <article id="mac">
           <div class="platform"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M21.4 1.1c.2 2-.62 4-1.84 5.35-1.37 1.54-3.19 2.26-5.02 2.11-.2-1.85.76-3.89 1.95-5.15 1.32-1.4 3.49-2.32 4.91-2.31ZM27.3 10.7c-3.83 2.06-4.54 7.98.59 10.68-.77 2.13-1.78 4.15-3.33 6.24-1.57 2.1-2.87 3.25-4.78 3.25-1.88 0-2.84-1.18-5.02-1.18-2.11 0-3.32 1.2-4.96 1.2-1.84 0-3.02-1.28-4.62-3.49C1.82 22.7.14 15.78 3.14 11.42 4.65 9.3 6.78 8.2 9.4 8.2c2 0 3.96 1.35 5.35 1.35s3.96-1.64 6.38-1.44c2.41 0 4.68.98 6.17 2.59Z" transform="translate(1 .1)"/></svg><h3>macOS</h3></div>
           <p>macOS 12+ · Apple Silicon &amp; Intel</p>
-          <div class="links"><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-macOS-universal.dmg"><span data-en="Download DMG">下载 DMG</span><svg aria-hidden="true"><use href="#down"/></svg></a></div>
+          <div class="variants">
+            <div class="signed"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span data-en="Signed · Apple notarized">已签名并通过 Apple 公证</span></div>
+            <div class="links"><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-macOS-universal.dmg"><span data-en="Download universal DMG">下载通用版 DMG</span><svg aria-hidden="true"><use href="#down"/></svg></a></div>
+          </div>
         </article>
         <article id="windows">
           <div class="platform"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="#0674d8" d="M2 2H15V15H2zM17 2H30V15H17zM2 17H15V30H2zM17 17H30V30H17z"/></svg><h3>Windows</h3></div>
-          <p>Windows 10 / 11 · x64</p>
-          <div class="links"><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-x64-setup.exe"><span data-en="Download EXE">下载 EXE</span><svg aria-hidden="true"><use href="#down"/></svg></a></div>
+          <p data-en="Windows 10 / 11 · ARM64 requires 11">Windows 10 / 11 · ARM64 需 Windows 11</p>
+          <div class="variants">
+            <div class="links" id="windows-x64">
+              <span class="cpu">x64</span>
+              <a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-x64-setup.exe" aria-label="Windows x64 EXE"><span data-en="Download EXE">下载 EXE</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+            <div class="links" id="windows-arm64">
+              <span class="cpu">ARM64</span>
+              <a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Windows-arm64-setup.exe" aria-label="Windows ARM64 EXE"><span data-en="Download EXE">下载 EXE</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </div>
         </article>
         <article id="linux">
           <div class="platform"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="#172132" d="M16 1q7 0 7.3 9c.2 6 7 9.1 4 15.4Q25.5 30 16 30T4.7 25.4c-3-6.3 3.8-9.4 4-15.4Q9 1 16 1"/><ellipse cx="16" cy="21" rx="7.8" ry="8" fill="white"/><g fill="white"><ellipse cx="13.6" cy="10.6" rx="2.25" ry="3.1"/><ellipse cx="18.4" cy="10.6" rx="2.25" ry="3.1"/></g><g fill="#172132"><circle cx="14" cy="11" r="1.18"/><circle cx="18" cy="11" r="1.18"/></g><path fill="#f4ac16" d="M11.7 13.3q4-4 8.6 0l-4.3 3zM5 24q4-3 8 4 1 3-4 2L2 29zm22 0q-4-3-8 4-1 3 4 2l7-1z"/></svg><h3>Linux</h3></div>
-          <p data-en="x86_64 · Desktop environment">x86_64 · 桌面环境</p>
-          <div class="links"><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-amd64.deb"><span data-en="Download DEB">下载 DEB</span><svg aria-hidden="true"><use href="#down"/></svg></a><a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-x86_64.AppImage">AppImage<svg aria-hidden="true"><use href="#down"/></svg></a></div>
+          <p data-en="Desktop · DGX Spark uses ARM64">桌面环境 · DGX Spark 选 ARM64</p>
+          <div class="variants">
+            <div class="links" id="linux-x64">
+              <span class="cpu">x64</span>
+              <a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-amd64.deb" aria-label="Linux x64 DEB">DEB<svg aria-hidden="true"><use href="#down"/></svg></a>
+              <a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-x86_64.AppImage" aria-label="Linux x64 AppImage">AppImage<svg aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+            <div class="links" id="linux-arm64">
+              <span class="cpu">ARM64</span>
+              <a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-arm64.deb" aria-label="Linux ARM64 DEB">DEB<svg aria-hidden="true"><use href="#down"/></svg></a>
+              <a href="https://github.com/yaooort/demuxhub-bridge/releases/download/v0.2.0/DemuxHUB-Bridge-0.2.0-Linux-aarch64.AppImage" aria-label="Linux ARM64 AppImage">AppImage<svg aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -71,6 +94,7 @@
     <section id="faq" class="lower faq">
       <h2 data-en="FAQ">常见问题</h2>
       <div>
+        <details><summary data-en="Do I need x64 or ARM64?">如何选择 x64 和 ARM64？</summary><p data-en="On Windows, check System type under Settings → System → About. On Linux, run uname -m. Choose ARM64 for aarch64 or arm64, and x64 for x86_64 or amd64. On a DGX Spark with a graphical desktop, use the Linux ARM64 DEB. On a PC with an NVIDIA GPU, choose by CPU type.">Windows 打开「设置 → 系统 → 系统信息」，查看「系统类型」。Linux 运行 uname -m，显示 aarch64 或 arm64 选 ARM64，显示 x86_64 或 amd64 选 x64。使用图形桌面的 NVIDIA DGX Spark 建议下载 Linux ARM64 的 DEB 包。其他配备 NVIDIA 显卡的电脑请按 CPU 架构选择。</p></details>
         <details><summary data-en="How do I install Bridge?">如何安装客户端？</summary><p data-en="On macOS, open the DMG and drag the app to Applications. The app is Developer ID signed and notarized by Apple. On Windows, run the EXE installer. It has no publisher signature. For Linux, install the DEB on Debian or Ubuntu, or make the AppImage executable. Both require a graphical desktop.">macOS 打开 DMG 后将应用拖入「应用程序」。应用已使用 Developer ID 签名并通过 Apple 公证。Windows 运行 EXE 安装向导，当前版本未做 Windows 代码签名。Linux 桌面用户可在 Debian 或 Ubuntu 上安装 DEB，也可给 AppImage 添加执行权限后运行。</p></details>
         <details><summary data-en="Where do my requests go?">请求和模型在哪里处理？</summary><p data-en="DemuxHUB authenticates and forwards requests and responses. Inference runs on your computer. Keep your model service and Bridge running. Tokens are stored in your local configuration file.">请求和响应会经过 DemuxHUB，模型推理在你的电脑上完成。请保持客户端和模型服务运行。凭据保存在本机配置文件中，请勿分享配置文件。</p></details>
         <details><summary data-en="What if QUIC cannot connect?">QUIC 连不上怎么办？</summary><p data-en="Try WSS if your network restricts UDP. Run Diagnostics and check the model port and your account token. The desktop interface is in Simplified Chinese.">如果网络限制 UDP，请切换到 WSS，重新点击「上线」。还可以用「诊断」检查本机模型端口和账号凭据。</p></details>
