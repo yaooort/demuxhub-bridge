@@ -15,6 +15,8 @@ ASSETS = {
     "x86_64-apple-darwin": ("darwin_amd64", "403a0ee5e92f083a863d984b7af1e9d70ba2aaa28e87f42f1fe085adf76b8491"),
     "aarch64-apple-darwin": ("darwin_arm64", "3e65f13a17a284bd6013e6bb6856bc2720074cea6094cc446c1f4c3932154c2d"),
     "x86_64-unknown-linux-gnu": ("linux_amd64", "bff260b68ca7b1461182a46c4f34e9709ba32764eed30a15dd94ac97f50a2c40"),
+    "aarch64-unknown-linux-gnu": ("linux_arm64", "af6366f2b43920ebfe6235dba6060770399ed1fb18601e5818552bd46a7621f8"),
+    "aarch64-pc-windows-msvc": ("windows_arm64", "099914b6f66b1d983a9402e3a9a116bccc683c877f6dbfbbb5c0f171b584675f"),
     "x86_64-pc-windows-msvc": ("windows_amd64", "e0094cd0baf03d5ff9ce9739199406871ad8788cf51e766f00ad3a9e7a836f3a"),
 }
 OUT = Path(__file__).resolve().parents[1] / "src-tauri" / "binaries"
