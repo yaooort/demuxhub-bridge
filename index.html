@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DemuxHUB Local Bridge</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hero overview">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">DemuxHUB</p>
+            <h1>Local Bridge</h1>
+            <p class="sub">本机模型隧道 · 实时链路状态</p>
+          </div>
+          <div id="status-pill" class="pill offline">离线</div>
+        </div>
+
+        <p id="status-msg" class="status-msg">填写 Access Token 后点「上线」，或先点「诊断」</p>
+        <div class="public-row">
+          <p id="public-url" class="muted public-url">专属 API：—</p>
+          <button id="btn-copy-api" class="ghost tiny">复制</button>
+        </div>
+
+        <div class="metrics" id="metrics">
+          <div class="metric"><span class="muted">活跃连接</span><strong id="m-active">0</strong></div>
+          <div class="metric"><span class="muted">今日请求</span><strong id="m-today">0</strong></div>
+          <div class="metric"><span class="muted">隧道延迟</span><strong id="m-tunnel">—</strong></div>
+          <div class="metric"><span class="muted">本机延迟</span><strong id="m-local">—</strong></div>
+          <div class="metric"><span class="muted">最近耗时</span><strong id="m-last">—</strong></div>
+          <div class="metric"><span class="muted">今日收益</span><strong id="m-earn-today">—</strong></div>
+        </div>
+        <p id="metrics-sub" class="muted metrics-sub"></p>
+
+        <p class="muted node-warning">新节点默认允许其他持有平台 API Key 的用户调用。仅供自己使用时，请先在<a href="https://api.demuxhub.com/local-llm">控制台</a>关闭公开访问。</p>
+        <div class="row main-actions">
+          <button id="btn-start" class="primary">上线</button>
+          <button id="btn-stop" class="ghost">下线</button>
+          <button id="btn-diagnose" class="ghost">诊断</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <section class="card settings">
+        <div class="section-head">
+          <h2>连接设置</h2>
+          <span class="summary-meta">保存后，下次上线或重连生效</span>
+        </div>
+        <div class="field">
+          <span class="field-label">传输协议</span>
+          <div class="seg" role="group" aria-label="传输协议">
+            <button type="button" class="seg-btn on" data-transport="quic">QUIC</button>
+            <button type="button" class="seg-btn" data-transport="wss">WSS</button>
+          </div>
+          <p class="field-help">手动上线只用这里选中的协议。勾选下方选项后，断线重连失败才会换到另一条。</p>
+        </div>
+        <input id="preferred_transport" type="hidden" value="quic" />
+        <label>断线重连次数
+          <input id="reconnect_limit" type="number" min="0" max="100" value="0" />
+        </label>
+        <p class="field-help">填 0 表示不限制次数。达到上限后停止，需要手动再上线。</p>
+        <label class="check"><input id="reconnect_switch_protocol" type="checkbox" /> 断线重连失败后允许更换协议</label>
+        <label class="check"><input id="auto_connect" type="checkbox" /> 启动后自动上线</label>
+        <label class="check"><input id="auto_reconnect" type="checkbox" /> 断线自动重连</label>
+        <div class="row">
+          <button id="btn-save" class="primary">保存设置</button>
+        </div>
+      </section>
+
+      <details class="card panel" open>
+        <summary>
+          <span>本机模型</span>
+          <span id="local-summary" class="summary-meta">未配置</span>
+        </summary>
+        <p class="muted">oMLX 端口可自动发现；点「扫描」一键选用。</p>
+        <div class="grid2">
+          <label>Host <input id="local_host" /></label>
+          <label>Port <input id="local_port" type="number" /></label>
+        </div>
+        <label>本机 API Key <input id="local_api_key" type="password" /></label>
+        <label>模型列表 <input id="models" placeholder="上线时自动从本机同步" /></label>
+        <div class="row">
+          <button id="btn-scan" class="ghost">扫描本机</button>
+        </div>
+        <ul id="endpoints" class="endpoints"></ul>
+      </details>
+
+      <details class="card panel">
+        <summary>
+          <span>账号与节点</span>
+          <span class="summary-meta">首次配置</span>
+        </summary>
+        <p class="hint">Access Token 在网页控制台 → 安全与访问。不要填 sk- API Key。</p>
+        <label>API Base <input id="api_base" placeholder="https://api.demuxhub.com" /></label>
+        <p class="muted">凭据保存在当前用户的本地配置文件中，请勿分享配置文件。</p>
+        <label>用户 Access Token
+          <input id="access_token" type="password" placeholder="控制台「安全与访问」生成的 Access Token" />
+        </label>
+        <div class="node-info">
+          <div><span class="muted">专属后缀</span><code id="suffix_view">—</code></div>
+          <div><span class="muted">渠道 ID</span><code id="channel_view">—</code></div>
+          <div><span class="muted">Bridge Token</span><code id="token_view">—</code></div>
+        </div>
+        <!-- keep hidden inputs for config read/write -->
+        <input id="suffix" type="hidden" />
+        <input id="channel_id" type="hidden" />
+        <input id="bridge_token" type="hidden" />
+
+        <div class="row">
+          <a id="console-link" class="ghost linkbtn" href="https://api.demuxhub.com/local-llm" target="_blank" rel="noreferrer">打开控制台</a>
+          <button id="btn-refresh-earn" class="ghost">刷新收益</button>
+        </div>
+        <div class="grid2 earn-mini" id="earn-stats">
+          <div class="stat"><div class="muted">累计收益</div><div id="earn-total" class="stat-val">—</div></div>
+          <div class="stat"><div class="muted">累计调用</div><div id="earn-calls" class="stat-val">—</div></div>
+          <div class="stat"><div class="muted">今日调用</div><div id="earn-calls-today" class="stat-val">—</div></div>
+          <div class="stat"><div class="muted">今日收益</div><div id="earn-today" class="stat-val">—</div></div>
+        </div>
+        <p id="earn-msg" class="muted"></p>
+      </details>
+
+      <details class="card panel">
+        <summary>
+          <span>诊断与日志</span>
+          <span id="log-summary" class="summary-meta">最近 0 条</span>
+        </summary>
+        <pre id="diagnose-out" class="diagnose hidden"></pre>
+        <p id="last-error" class="muted last-error"></p>
+        <ul id="request-log" class="request-log"></ul>
+      </details>
+      <footer>
+        <a href="https://github.com/yaooort/demuxhub-bridge">DemuxHUB Bridge · 源码与许可</a><br />
+        <a href="https://github.com/QuantumNous/new-api">Frontend design and development by New API contributors.</a>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
